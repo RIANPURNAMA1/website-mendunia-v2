@@ -1,0 +1,9 @@
+{
+  "name": "Laporan Mendunia",
+  "id": "laporan-mendunia-lokal",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}
