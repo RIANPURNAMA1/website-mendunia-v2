@@ -225,9 +225,9 @@ export default function Halaman({ t }: { t: Isi }) {
         </section>
 
         <section id="kontak" className="bg-white">
-          <div className={`${wadah} py-20 lg:py-28`}>
-            <div className="relative grid gap-10 overflow-hidden rounded-[28px] bg-muda p-6 md:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-12 lg:p-14">
-              <div className="relative flex flex-col">
+          <div className={`${wadah} py-14 md:py-20 lg:py-28`}>
+            <div className="relative grid grid-cols-1 gap-7 overflow-hidden rounded-[28px] bg-muda p-2.5 pt-8 sm:p-6 md:gap-10 md:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-12 lg:p-14">
+              <div className="relative flex flex-col px-3.5 sm:px-0">
                 <Percikan className="mb-2 -scale-x-100 text-biru" />
                 <Judul teks={t.kontak.judul} ja={ja} className="" />
                 <p data-muncul="naik" className="mt-5 leading-[1.8] text-[#41505f]">{t.kontak.isi}</p>
