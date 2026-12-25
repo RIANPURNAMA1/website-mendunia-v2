@@ -4,7 +4,7 @@ import { ChevronsRight, type LucideIcon } from "lucide-react";
 export function Judul({ teks, ja = false, terang = false, className = "text-center mx-auto max-w-3xl" }: { teks: string; ja?: boolean; terang?: boolean; className?: string }) {
   return (
     <h2 data-muncul="kiri" className={`font-bold ${ja ? "text-[1.55rem] leading-[1.45] md:text-[2.3rem]" : "text-[1.8rem] leading-[1.2] md:text-[2.6rem]"} ${className}`}>
-      {teks.split("*").map((s, i) => (i % 2 ? <span key={s} className={`${terang ? "text-kuning" : "text-biru"} ${s.startsWith("Shin-") ? "whitespace-nowrap" : ""}`}>{s}</span> : s))}
+      {teks.split("*").map((s, i) => (i % 2 ? <span key={i} className={`${terang ? "text-kuning" : "text-biru"} ${s.startsWith("Shin-") ? "whitespace-nowrap" : ""}`}>{s}</span> : s))}
     </h2>
   );
 }

@@ -45,3 +45,9 @@ export const sosial = [
   { nama: "Facebook", href: "https://www.facebook.com/suksesmendunia" },
   { nama: "YouTube", href: "https://youtube.com/@suksesmendunia2797" },
 ];
+
+// Judul tab halaman perusahaan, juga dipakai saat bahasa diganti di tempat.
+export const judulPerusahaan = {
+  id: "LPK Mendunia | Pendidikan untuk kerja di Jepang",
+  ja: "LPKメンドゥニア | 日本就労のための人材育成",
+};

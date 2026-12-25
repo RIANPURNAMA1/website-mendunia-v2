@@ -87,8 +87,8 @@ export default function Navbar({ alt, buka, tutup, menu, info, pindah, aksi, bah
       <div className="hidden h-10 bg-biru-tua text-[13px] text-white md:block">
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-5 lg:px-8">
           <ul className="flex gap-7">
-            {info.map(({ ikon: I, teks, href }) => (
-              <li key={teks} className="flex items-center gap-2"><I aria-hidden className="size-4 text-kuning" />{href ? <a href={href} className="hover:text-kuning">{teks}</a> : teks}</li>
+            {info.map(({ ikon: I, teks, href }, i) => (
+              <li key={i} className="flex items-center gap-2"><I aria-hidden className="size-4 text-kuning" />{href ? <a href={href} className="hover:text-kuning">{teks}</a> : teks}</li>
             ))}
           </ul>
           {pindah && <Link href={pindah.href} className="flex items-center gap-1.5 font-medium hover:text-kuning">{pindah.label}<ArrowUpRight aria-hidden className="size-4" /></Link>}
@@ -111,15 +111,15 @@ export default function Navbar({ alt, buka, tutup, menu, info, pindah, aksi, bah
             <nav aria-label={buka} className="hidden lg:block" onPointerLeave={() => { setGrup(null); geser(milikAktif); }}>
               <ul ref={daftar} className="relative flex gap-1 xl:gap-3">
                 <span ref={penanda} aria-hidden className="absolute inset-y-0 left-0 rounded-full bg-white/15 opacity-0 transition-[transform,width,opacity,background-color] duration-400 ease-out group-data-melayang/nav:bg-kabut" />
-                {menu.map((m) => {
+                {menu.map((m, i) => {
                   const terbuka = grup === m.label;
                   const kini = milikAktif === m.label ? "true" : undefined;
                   if (!("anak" in m)) {
-                    return <li key={m.label} data-menu={m.label} onPointerEnter={() => { setGrup(null); geser(m.label); }}><a href={m.href} aria-current={kini} className={butir}>{m.label}</a></li>;
+                    return <li key={i} data-menu={m.label} onPointerEnter={() => { setGrup(null); geser(m.label); }}><a href={m.href} aria-current={kini} className={butir}>{m.label}</a></li>;
                   }
                   return (
                     <li
-                      key={m.label} data-menu={m.label}
+                      key={i} data-menu={m.label}
                       onPointerEnter={(e) => { if (e.pointerType === "mouse") { lewatKursor.current = true; setGrup(m.label); } }}
                       onPointerLeave={() => { lewatKursor.current = false; }}
                       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setGrup(null); }}
@@ -129,8 +129,8 @@ export default function Navbar({ alt, buka, tutup, menu, info, pindah, aksi, bah
                       </button>
                       <div className={`absolute top-full left-1/2 w-[23rem] -translate-x-1/2 pt-6 transition-[opacity,translate,visibility] duration-300 ease-out ${terbuka ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"}`}>
                         <ul className="rounded-2xl bg-white p-2.5 shadow-[0_26px_60px_-20px_rgb(0_40_80/.5)] ring-1 ring-tinta/5">
-                          {m.anak.map((a) => (
-                            <li key={a.label}>
+                          {m.anak.map((a, n) => (
+                            <li key={n}>
                               <a href={a.href} onClick={() => { lewatKursor.current = false; setGrup(null); }} aria-current={a.href === aktif ? "true" : undefined} className="group flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-kabut focus-visible:bg-kabut">
                                 <Ikon ikon={a.ikon} className="size-12 bg-kabut text-biru transition-colors group-hover:bg-biru group-hover:text-white group-aria-[current]:bg-kuning group-aria-[current]:text-black" />
                                 <span className="flex-1 leading-snug"><b className="font-judul font-semibold">{a.label}</b>{a.ket && <span className="mt-0.5 block text-[13px] text-abu">{a.ket}</span>}</span>
@@ -162,8 +162,8 @@ export default function Navbar({ alt, buka, tutup, menu, info, pindah, aksi, bah
       {layar && (
         <nav id="menu-layar" aria-label={buka} className="ombak fixed inset-0 -z-10 h-dvh overflow-y-auto overscroll-contain bg-biru px-5 pt-28 pb-8 text-white md:pt-36 lg:hidden">
           <ul className="a-pudar mx-auto max-w-xl space-y-1">
-            {menu.flatMap(anakDari).map((a) => (
-              <li key={a.label}>
+            {menu.flatMap(anakDari).map((a, n) => (
+              <li key={n}>
                 <a href={a.href} onClick={() => setLayar(false)} className="flex items-center gap-4 rounded-2xl p-2.5 active:bg-white/15">
                   <Ikon ikon={a.ikon} className="size-12 bg-white/15 text-kuning" />
                   <span className="flex-1 leading-snug"><b className="font-judul text-lg font-semibold">{a.label}</b>{a.ket && <span className="block text-[13px] text-white/90">{a.ket}</span>}</span>

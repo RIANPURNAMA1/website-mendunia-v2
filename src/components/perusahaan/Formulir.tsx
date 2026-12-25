@@ -27,7 +27,7 @@ export default function Formulir({ t }: { t: Isi }) {
       <label className="sm:col-span-2"><BriefcaseBusiness aria-hidden className={ikon} />{f.bidang}
         <span className="relative block">
         <select name="bidang" className={`${kotak} appearance-none truncate pr-11`}>
-          {t.bidang.daftar.map(([jp, l]) => <option key={jp}>{t.bahasa === "ja" ? jp : `${jp} · ${l}`}</option>)}
+          {t.bidang.daftar.map(([jp, l], i) => <option key={i}>{t.bahasa === "ja" ? jp : `${jp} · ${l}`}</option>)}
           <option>{f.lainnya}</option>
         </select>
         <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-biru" />

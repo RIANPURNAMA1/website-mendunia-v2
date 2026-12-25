@@ -28,7 +28,7 @@ export default function Header({ t }: { t: Isi }) {
       info={[{ ikon: MapPin, teks: t.kontak.alamat[1] }, { ikon: MessageCircle, teks: "+62 895 3916 85825", href: wa() }]}
       pindah={t.siswa ? { label: t.siswa, href: "/siswa" } : undefined}
       aksi={{ label: t.bidang.tautan, href: "#kontak" }}
-      bahasa={<PilihBahasa aktif={t.bahasa} />}
+      bahasa={<PilihBahasa />}
     />
   );
 }

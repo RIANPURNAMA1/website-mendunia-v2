@@ -155,3 +155,6 @@ export const ja: Isi = {
   },
   kaki: "LPKメンドゥニア ― 日本就労のための人材育成",
 };
+
+// Huruf unik di versi Jepang, untuk memuat fontnya sebelum bahasa diganti.
+export const hurufJa = [...new Set(JSON.stringify(ja))].join("");

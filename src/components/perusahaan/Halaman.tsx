@@ -70,7 +70,7 @@ export default function Halaman({ t }: { t: Isi }) {
           <div className="relative z-10 mx-auto -mt-10 max-w-6xl px-5 lg:-mt-14 lg:px-8">
             <dl className={`${kartu} grid grid-cols-2 gap-x-5 gap-y-10 px-5 py-10 lg:grid-cols-4 lg:gap-x-8 lg:px-10 lg:py-12`}>
               {t.angka.map(([a, l], i) => (
-                <div key={l} data-muncul="putar" className="flex flex-col items-center text-center">
+                <div key={i} data-muncul="putar" className="flex flex-col items-center text-center">
                   <Ikon ikon={ikon.angka[i]} className="size-14 bg-kabut text-biru md:size-16" />
                   <dt className="order-2 mt-2 text-xs leading-normal text-abu sm:text-sm">{l}</dt>
                   <dd className="mt-4 font-judul text-2xl font-bold text-biru md:text-[2rem] md:leading-tight">{a}</dd>
@@ -86,7 +86,7 @@ export default function Halaman({ t }: { t: Isi }) {
             <p data-muncul="naik" className="mx-auto mt-5 max-w-2xl text-center leading-[1.8] text-abu">{t.sgt.isi}</p>
             <div className="mt-12 grid gap-6 md:grid-cols-3">
               {t.sgt.pilar.map(([k, l, p], i) => (
-                <div key={k} data-muncul="putar" className={`${kartu} relative overflow-hidden px-7 pt-8 pb-9`}>
+                <div key={i} data-muncul="putar" className={`${kartu} relative overflow-hidden px-7 pt-8 pb-9`}>
                   <Ikon ikon={ikon.pilar[i]} className="size-20 bg-biru text-white" />
                   <p lang="ja" aria-hidden className="absolute -top-3 right-3 font-mincho text-[8.5rem] leading-none text-biru/15 select-none">{k}</p>
                   <h3 className="mt-7 text-xl font-semibold">{l}</h3>
@@ -108,7 +108,7 @@ export default function Halaman({ t }: { t: Isi }) {
               </div>
               <div>
                 <Judul teks={t.tentang.judul} ja={ja} className="" />
-                {t.tentang.isi.map((p) => <p key={p} data-muncul="naik" className="mt-5 leading-[1.8] text-abu">{p}</p>)}
+                {t.tentang.isi.map((p, i) => <p key={i} data-muncul="naik" className="mt-5 leading-[1.8] text-abu">{p}</p>)}
                 <p data-muncul="putar" className="mt-7 flex gap-4 rounded-2xl bg-kabut p-5 leading-[1.7] font-semibold"><Ikon ikon={Target} className="size-12 bg-biru text-white" /><span>{t.tentang.tegas}</span></p>
               </div>
             </div>
@@ -134,7 +134,7 @@ export default function Halaman({ t }: { t: Isi }) {
               <h3 className="text-center font-semibold">{t.kurikulum.program}</h3>
               <ol data-muncul="garis" className="relative mt-7 grid grid-cols-4 before:absolute before:top-7 before:right-[12.5%] before:left-[12.5%] before:h-1 before:origin-left before:bg-biru/30 md:before:top-10">
                 {t.kurikulum.tahap.map(([a, b], i) => (
-                  <li key={a} data-muncul="putar" className="flex flex-col items-center text-center text-xs sm:text-base">
+                  <li key={i} data-muncul="putar" className="flex flex-col items-center text-center text-xs sm:text-base">
                     <Ikon ikon={ikon.tahap[i]} className={`relative size-14 ring-6 ring-white md:size-20 ${i === 3 ? "bg-kuning text-black" : "bg-biru text-white"}`} />
                     <span className="mt-3 text-abu">{a}</span><b className="font-judul font-semibold sm:text-lg">{b}</b>
                   </li>
@@ -143,7 +143,7 @@ export default function Halaman({ t }: { t: Isi }) {
               {lengkapi.tingkatKelulusan && <p className="mt-7 text-center">{t.kurikulum.lulus}: <b>{lengkapi.tingkatKelulusan}</b></p>}
             </div>
             <ul className="mt-6 grid gap-6 md:grid-cols-2">
-              {t.kurikulum.poin.map((p, i) => <li key={p} data-muncul="putar" className={`${kartu} flex items-center gap-5 p-6`}><Ikon ikon={ikon.poin[i]} className="size-14 bg-kabut text-biru" /><span className="leading-[1.7] font-medium">{p}</span></li>)}
+              {t.kurikulum.poin.map((p, i) => <li key={i} data-muncul="putar" className={`${kartu} flex items-center gap-5 p-6`}><Ikon ikon={ikon.poin[i]} className="size-14 bg-kabut text-biru" /><span className="leading-[1.7] font-medium">{p}</span></li>)}
             </ul>
           </div>
         </section>
@@ -154,9 +154,9 @@ export default function Halaman({ t }: { t: Isi }) {
             <p data-muncul="naik" className="mx-auto mt-5 max-w-3xl text-center leading-[1.8] text-abu">{t.jaringan.isi}</p>
             <dl className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {t.jaringan.wilayah.map(([w, k], i) => (
-                <div key={w} data-muncul="naik" className="overflow-hidden rounded-[20px] bg-kabut">
+                <div key={i} data-muncul="naik" className="overflow-hidden rounded-[20px] bg-kabut">
                   <dt className="ombak flex items-center gap-3 bg-biru px-6 py-4 font-judul font-semibold text-white">{w}</dt>
-                  {k.map((c, n) => <dd key={c} className={`flex items-center gap-3 px-6 pt-4 last:pb-6 ${i + n === 0 ? "font-bold" : "font-medium"}`}>{i + n === 0 ? <Building2 aria-hidden className="size-5 shrink-0 text-biru" /> : <MapPin aria-hidden className="size-5 shrink-0 text-biru" />}{c}</dd>)}
+                  {k.map((c, n) => <dd key={n} className={`flex items-center gap-3 px-6 pt-4 last:pb-6 ${i + n === 0 ? "font-bold" : "font-medium"}`}>{i + n === 0 ? <Building2 aria-hidden className="size-5 shrink-0 text-biru" /> : <MapPin aria-hidden className="size-5 shrink-0 text-biru" />}{c}</dd>)}
                 </div>
               ))}
             </dl>
@@ -167,7 +167,7 @@ export default function Halaman({ t }: { t: Isi }) {
               </div>
               <ul className="grid min-w-0 grid-cols-1 gap-4">
                 {t.jaringan.mitraNama.map(([nama, lokasi], i) => (
-                  <li key={nama} data-muncul="naik" className="flex items-center gap-4 rounded-[20px] bg-white p-4 text-black md:gap-6 md:px-6">
+                  <li key={i} data-muncul="naik" className="flex items-center gap-4 rounded-[20px] bg-white p-4 text-black md:gap-6 md:px-6">
                     <Image src={logoMitra[i]} alt="" width={480} height={480} sizes="112px" className="size-20 shrink-0 rounded-full md:size-28" />
                     <div className="min-w-0">
                       <h4 className="font-judul text-lg leading-snug font-semibold md:text-2xl">{nama}</h4>
@@ -186,7 +186,7 @@ export default function Halaman({ t }: { t: Isi }) {
             <p data-muncul="naik" className="mt-5 text-center text-white/95">{t.bidang.isi}</p>
             <ul className="mt-12 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
               {t.bidang.daftar.map(([jp, l], i) => (
-                <li key={jp} data-muncul="putar" className="group flex flex-col items-center rounded-[20px] bg-white px-3 py-7 text-center text-tinta sm:flex-row sm:gap-5 sm:px-6 sm:text-left">
+                <li key={i} data-muncul="putar" className="group flex flex-col items-center rounded-[20px] bg-white px-3 py-7 text-center text-tinta sm:flex-row sm:gap-5 sm:px-6 sm:text-left">
                   <Ikon ikon={ikon.bidang[i]} className="size-16 bg-kabut text-biru transition-colors group-hover:bg-kuning group-hover:text-black md:size-[72px]" />
                   <div className="mt-4 sm:mt-0"><h3 lang="ja" className="text-base font-bold sm:text-xl">{jp}</h3><p lang={ja ? "en" : "id"} className="mt-1 text-sm text-abu">{l}</p></div>
                 </li>
@@ -201,7 +201,7 @@ export default function Halaman({ t }: { t: Isi }) {
             <Judul teks={t.alur.judul} ja={ja} />
             <ol className="mt-14 grid gap-5 md:grid-cols-5 md:gap-4">
               {t.alur.langkah.map(([j, p], i) => (
-                <li key={j} data-muncul="putar" className="relative flex gap-5 rounded-[20px] bg-kabut p-6 md:flex-col md:items-center md:gap-0 md:px-4 md:pt-9 md:text-center">
+                <li key={i} data-muncul="putar" className="relative flex gap-5 rounded-[20px] bg-kabut p-6 md:flex-col md:items-center md:gap-0 md:px-4 md:pt-9 md:text-center">
                   <span className="relative h-fit"><Ikon ikon={ikon.alur[i]} className="size-16 bg-biru text-white md:size-20" /><b className="absolute -top-1 -right-1 grid size-7 place-items-center rounded-full bg-kuning text-sm text-black">{i + 1}</b></span>
                   <div><h3 className="text-lg leading-snug font-semibold md:mt-6">{j}</h3><p className="mt-2 text-sm leading-relaxed text-abu">{p}</p></div>
                 </li>
@@ -215,7 +215,7 @@ export default function Halaman({ t }: { t: Isi }) {
             <Judul teks={t.legal.judul} ja={ja} />
             <dl className="mx-auto mt-12 max-w-5xl space-y-4">
               {t.legal.baris.map(([k, v], i) => (
-                <div key={k} data-muncul="kiri" className="grid grid-cols-[3rem_1fr] items-center gap-x-5 gap-y-1 rounded-2xl bg-white p-5 md:grid-cols-[3rem_11rem_1fr] md:px-7">
+                <div key={i} data-muncul="kiri" className="grid grid-cols-[3rem_1fr] items-center gap-x-5 gap-y-1 rounded-2xl bg-white p-5 md:grid-cols-[3rem_11rem_1fr] md:px-7">
                   <dt className="contents font-judul font-semibold"><Ikon ikon={ikon.legal[i]} className="size-12 bg-biru text-white" /><span>{k}</span></dt>
                   <dd className="leading-[1.75] text-abu max-md:col-start-2">{v}{i === 0 && lengkapi.nomorIzinLpk && ` ${t.legal.nomor}: ${lengkapi.nomorIzinLpk}`}</dd>
                 </div>
